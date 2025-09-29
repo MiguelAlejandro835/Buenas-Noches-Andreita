@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buenas Noches</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="container">
+        <div>
+            <h1 class="header_text">Hasta mañana, ya me voy a dormir</h1>
+        </div>
+        <div class="gif_container">
+            <img
+                src="noche-linda.jpeg"
+                alt="Ten una noche linda como tú - Ilustración romántica nocturna"
+                style="max-width: 350px; height: auto; border-radius: 20px; box-shadow: 0 6px 12px rgba(0,0,0,0.4);"
+            />
+        </div>
+        <div class="buttons">
+            <button class="btn" id="yesButton" onclick="nextPage()">Buenas noches</button>
+            <button class="btn" id="noButton" onclick="showError()">
+                No quiero dormir
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function nextPage() {
+            window.location.href = "finally.html";
+        }
+
+        function showError() {
+            var noButton = document.getElementById("noButton");
+            
+            // Change button to red error state
+            noButton.style.backgroundColor = "#dc3545";
+            noButton.style.color = "white";
+            noButton.style.transform = "scale(0.95)";
+            noButton.textContent = "¡Ya es tarde! 😠";
+            
+            // Add shake animation
+            noButton.style.animation = "shake 0.5s ease-in-out";
+            
+            // Add haptic feedback for mobile devices
+            if (navigator.vibrate) {
+                navigator.vibrate([100, 50, 100]);
+            }
+            
+            // Reset after 2 seconds
+            setTimeout(() => {
+                noButton.style.backgroundColor = "#4a4a8a";
+                noButton.style.color = "white";
+                noButton.style.transform = "scale(1)";
+                noButton.style.animation = "none";
+                noButton.textContent = "No quiero dormir";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
